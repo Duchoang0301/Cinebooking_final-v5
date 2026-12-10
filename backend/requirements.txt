@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+mysql-connector-python
+bcrypt
+PyJWT
+pytest
+
+python-multipart
