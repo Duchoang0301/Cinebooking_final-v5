@@ -91,13 +91,13 @@ def test_giam50k_first_time_only_and_giam20k_above_150k():
     assert first_50k["discount_amount"] == 50000.0
     assert first_50k["total_amount"] == 50000.0
 
-    with pytest.raises(ValueError, match="1 lan duy nhat"):
-        service.hold_seats(user_id=10, showtime_id=1, seat_ids=[2], discount_code="GIAM50K")
+    with pytest.raises(ValueError, match="het luot uu dai"):
+        service.hold_seats(user_id=10, showtime_id=1, seat_ids=[1], discount_code="GIAM50K")
 
     with pytest.raises(ValueError):
-        service.hold_seats(user_id=10, showtime_id=1, seat_ids=[2], discount_code="GIAM20K")
+        service.hold_seats(user_id=11, showtime_id=1, seat_ids=[1], discount_code="GIAM20K")
 
-    order_20k = service.hold_seats(user_id=10, showtime_id=1, seat_ids=[2, 3], discount_code="GIAM20K")
+    order_20k = service.hold_seats(user_id=11, showtime_id=1, seat_ids=[1, 2], discount_code="GIAM20K")
     assert order_20k["subtotal_amount"] == 200000.0
     assert order_20k["discount_amount"] == 20000.0
     assert order_20k["total_amount"] == 180000.0
